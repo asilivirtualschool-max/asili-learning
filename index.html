@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sanaa live classes</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A class catalogue for Sanaa, offering small live online classes in maths, English, science and social studies for Grades 4 and 5, home-schooled or after school. Parents filter by subject and format, switch between Gulf and Kenya time, and buy a place on Gumroad without an account. Teal and amber, with an illustrated desk scene. Similar to an online class marketplace.">
+<meta name="claude:search" content="A class catalogue for Sanaa, offering small live online classes in maths, English, science and social studies for Grades 4 and 5, home-schooled or after school. Parents filter by subject and format, switch between Gulf and Kenya time, and prepare a request for a place to send by WhatsApp or email, without an account. Teal and amber, with an illustrated desk scene. Similar to an online class marketplace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -41,9 +41,9 @@ button,.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid
 .hero .btn+.btn{background:transparent;color:#fff}
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-bottom:20px}}
 </style>
-<div class="note"><div class="w">Preview. Enrolment is not open yet, and the class times and prices shown are proposals.</div></div>
+<div class="note"><div class="w">No payment is taken on this site. Class times and prices may change until Robert confirms your place.</div></div>
 <header class="top">
-<div class="w"><nav aria-label="Main"><b>Sanaa</b><a href="#classes">Classes</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#buy">How to buy</a></nav></div>
+<div class="w"><nav aria-label="Main"><b>Sanaa</b><a href="#classes">Classes</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#request">Request a place</a></nav></div>
 <div class="w hero">
 <div><h1>Small live classes for Grades 4 and 5</h1>
 <p>Maths, English, science and social studies, taught live online by Robert Wanyoike in groups of six or fewer. Choose weekend classes that anchor a home-schooling week, or after-school classes that fit around the school day.</p>
@@ -127,7 +127,7 @@ dialog::backdrop{background:#06201fcc}
 </style>
 <section id="how"><div class="w"><h2>Start with one class, then decide</h2>
 <ol class="steps">
-<li><h3>Try</h3><p>Book a single trial class. Your child meets the teacher and the group before you commit to a course.</p></li>
+<li><h3>Try</h3><p>Ask for a single trial class. Your child meets the teacher and the group before you commit to a course.</p></li>
 <li><h3>Join</h3><p>Pick a course with a start and finish, a weekly club or one-to-one lessons. Groups run with three to six learners.</p></li>
 <li><h3>Learn</h3><p>Lessons run live, with cameras on for check-in. Learners solve, build, write and explain, then take one task away.</p></li>
 <li><h3>See progress</h3><p>Courses begin and end with a short check. You receive a note on what your child can now do and what comes next.</p></li></ol>
@@ -155,40 +155,61 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:5
 <div><h3>Questions parents ask</h3>
 <details><summary>Is Sanaa a school?</summary><p>No. It offers supplementary classes. It does not issue school reports, transcripts or recognised qualifications.</p></details>
 <details><summary>What if too few children join?</summary><p>A group needs three learners. If it doesn't fill, you can move to another class or take a full refund.</p></details>
-<details><summary>Can I cancel?</summary><p>The proposed rule is a full refund up to 24 hours before the first lesson. If the teacher cancels a lesson, it is rescheduled or refunded.</p></details>
+<details><summary>What if no class time suits us?</summary><p>If you have paid and we cannot agree a time, you receive a full refund. You can also cancel for a full refund up to 24 hours before the first lesson.</p></details>
 <details><summary>Can pupils from the teacher's own school join?</summary><p>No. Pilot places are for home-schooled learners and pupils of other schools.</p></details>
-<details><summary>How will I pay?</summary><p>By card on Gumroad, using the Buy button on each class. The button appears once that class goes on sale. This site never asks for card details.</p></details></div></div>
+<details><summary>How will I pay?</summary><p>Send the request form first. Robert replies to you directly with the payment details. Please never type card or bank details into this form.</p></details></div></div>
 </div></section>
 
 <style>
-#buy{background:var(--deep);color:#fff;padding-block:clamp(34px,5vw,60px)}
-#buy .steps p{color:#d9efec}#buy .sm{margin-top:28px;color:#d9efec;max-width:70ch}
+#request{background:var(--deep);color:#fff;padding-block:clamp(34px,5vw,60px)}
+#request .steps p,#request .sm{color:#d9efec}#request .sm{font-size:14px}
+#request .steps{margin-bottom:38px}
+#form{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;gap:18px}
+#form h3{font-size:22px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:14px;margin-bottom:8px;padding:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 18px}
+.tick{display:flex;gap:10px;align-items:start;font-size:15px;font-weight:400;padding:6px 0}.tick input{width:20px;height:20px;min-height:0;flex:none;margin:2px 0 0;padding:0;accent-color:var(--main)}
+.tick small{color:var(--mut);display:block}
+#err{color:light-dark(#a3271d,#ff9c90);font-weight:500}#err:empty{display:none}
+#ready{border-top:2px solid var(--acc);padding-top:18px;display:grid;gap:14px}#ready[hidden]{display:none}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:12px;padding:16px}
 footer{padding:26px 0;color:var(--mut);font-size:14px}
 </style>
-<section id="buy"><div class="w"><h2>Buying a place takes a few minutes</h2>
+<section id="request"><div class="w"><h2>Request a place</h2>
 <ol class="steps">
-<li><h3>Choose a class</h3><p>Check the grade, day, time and what your child will need.</p></li>
-<li><h3>Buy on Gumroad</h3><p>A parent or guardian pays by card. No Sanaa account is needed, for you or your child.</p></li>
-<li><h3>Get joining details</h3><p>The parent's email receives the receipt, then the consent form and joining details.</p></li></ol>
-<p class="sm">Learners are under 18, so an adult must make the purchase and give consent. Each purchase is one place for one child.</p>
-</div></section>
+<li><h3>Send your request</h3><p>Choose classes and tell Robert which days suit you.</p></li>
+<li><h3>Receive payment details</h3><p>Robert checks there is a place, then sends you the price and how to pay.</p></li>
+<li><h3>Pay and get your schedule</h3><p>After payment, Robert confirms the class times and sends the consent form and joining details.</p></li></ol>
+<form id="form" novalidate>
+<h3>Parent or guardian</h3>
+<div class="g2"><label for="pname">Your name<input id="pname" autocomplete="name" maxlength="80" required></label>
+<label for="pcontact">Your WhatsApp number or email<input id="pcontact" maxlength="120" required></label></div>
+<h3>Your child</h3>
+<div class="g2"><label for="cname">First name only<input id="cname" maxlength="40" autocomplete="off" required></label>
+<label for="grade">Grade<select id="grade" required><option value="">Choose</option><option>Grade 4</option><option>Grade 5</option></select></label>
+<label for="situation">Learning situation<select id="situation" required><option value="">Choose</option><option>Home-schooled</option><option>Attends school</option></select></label></div>
+<fieldset><legend>Which classes would you like?</legend><div class="pick" id="pick"></div></fieldset>
+<div class="g2"><label for="days">Days and times that suit you, in your local time<textarea id="days" rows="3" maxlength="300" required placeholder="For example, Saturday mornings or weekdays after 5 pm"></textarea></label>
+<label for="goal">What would you like help with? (optional)<textarea id="goal" rows="3" maxlength="400" placeholder="For example, confidence with word problems"></textarea></label></div>
+<p style="font-size:14px;color:var(--mut)">Please leave out your child's surname, school name and medical details. Robert will ask privately about anything needed to teach them safely.</p>
+<label class="tick" for="adult"><input id="adult" type="checkbox" required><span>I am the child's parent or legal guardian.</span></label>
+<label class="tick" for="own"><input id="own" type="checkbox" required><span>My child does not attend the school where Robert teaches.</span></label>
+<p id="err" role="alert"></p>
+<div><button class="pri" type="submit">Prepare my request</button></div>
+<div id="ready" hidden><h3 id="rt" tabindex="-1">Check it, then send it</h3><p id="out"></p>
+<div class="act"><a class="btn buy" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="em">Send by email</a><button type="button" id="copy">Copy text</button></div>
+<p id="note" role="status" style="font-size:14px;color:var(--mut)"></p></div>
+</form></div></section>
 </main>
 <footer><div class="w">Sanaa. Your imagination your genius.</div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <script>
 {
-// Payment links: paste a class's Gumroad product link between its quotes to switch on its Pay button.
-const PAY={
- 'fractions-trial':'',
- 'maths-problem-solvers':'',
- 'writers-club':'',
- 'home-one-to-one':'',
- 'after-one-to-one':'',
- 'reading-theme':'','mapping-our-world':'','moving-machines':'','silk-road-club':'','food-lab-camp':''
-};
+// Where requests go. Change these two lines to use a different number or email.
+const WHATSAPP='971525994260',EMAIL='asilivirtualschool@gmail.com';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const payUrl=id=>/^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[\w-]+$/i.test(PAY[id]||'')?PAY[id]:'';
 // Robert teaches every class. To assign someone else later, add them to TEACHERS and put 'class-id':'their-key' in TAUGHT_BY.
 const TEACHERS={
  robert:{name:'Robert Wanyoike',bio:'Teaches Grade 5 maths, English and science in Dubai, and trains teachers across the UAE.'}
@@ -224,26 +245,47 @@ const $=i=>document.getElementById(i);let prog='home';
 const pad=n=>String(n).padStart(2,'0');
 const when=c=>`${c.day}, ${pad(c.h+ +$('tz').value)}:${pad(c.m)}`;
 const zone=()=>+$('tz').value?'Kenya time':'Gulf time';
-const buy=(c,row)=>payUrl(c.id)?`<a class="btn buy" href="${payUrl(c.id)}" target="_blank" rel="noopener" aria-label="Buy a place in ${esc(c.t)} on Gumroad">Buy a place</a>`:row?'<small>Not on sale yet</small>':'<p style="color:var(--mut)">This class is not on sale yet.</p>';
+const ask=c=>`<button type="button" class="buy" data-r="${esc(c.id)}" aria-label="Request a place in ${esc(c.t)}">Request a place</button>`;
 function draw(){
  const q=$('q').value.trim().toLowerCase(),s=$('sub').value,f=$('fmt').value;
  const L=C.filter(c=>c.p===prog&&(!s||c.s===s)&&(!f||c.f===f)&&(!q||[c.t,c.d,c.s,c.f,...c.g,...c.o].join(' ').toLowerCase().includes(q)));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===prog));
  $('count').textContent=`${L.length} ${L.length===1?'class':'classes'}, times in ${zone()}`;
- $('list').innerHTML=L.map(c=>`<article class="row"><div class="main"><span class="tag ${c.st||payUrl(c.id)?'on':''}">${payUrl(c.id)?'On sale':c.st?'In the pilot':'Planned next'}</span><span class="tag">${esc(c.s)}</span><span class="tag">${esc(c.f)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div><div>${esc(when(c))}<br><small>${c.len} minutes, Grades 4 and 5, ${c.n>3?`3 to ${c.n} learners`:c.n===3?'3 learners':'1 learner'}</small></div><div><strong>AED ${c.pr}</strong><small>${c.per}</small></div><div class="act"><button type="button" class="pri" data-o="${esc(c.id)}" aria-label="View ${esc(c.t)}">View class</button>${buy(c,1)}</div></article>`).join('')||'<p style="padding:28px 0">No classes match. <button type="button" id="reset">Clear filters</button></p>';
+ $('list').innerHTML=L.map(c=>`<article class="row"><div class="main"><span class="tag ${c.st?'on':''}">${c.st?'Starting first':'Planned next'}</span><span class="tag">${esc(c.s)}</span><span class="tag">${esc(c.f)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div><div>${esc(when(c))}<br><small>${c.len} minutes, Grades 4 and 5, ${c.n>3?`3 to ${c.n} learners`:c.n===3?'3 learners':'1 learner'}</small></div><div><strong>AED ${c.pr}</strong><small>${c.per}</small></div><div class="act"><button type="button" class="pri" data-o="${esc(c.id)}" aria-label="View ${esc(c.t)}">View class</button>${ask(c)}</div></article>`).join('')||'<p style="padding:28px 0">No classes match. <button type="button" id="reset">Clear filters</button></p>';
 }
 function show(id){const c=C.find(x=>x.id===id);if(!c)return;const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
- $('dlg').innerHTML=`<div class="dh"><p>${esc(c.s)}, ${esc(c.f.toLowerCase())}, Grades 4 and 5</p><h2 id="dt">${esc(c.t)}</h2><p>${esc(when(c))} ${zone()}. ${c.len} minutes. AED ${c.pr} ${c.per}.</p></div><div class="db"><p>${esc(c.d)}</p><div><h3>What your child will learn</h3><ul>${li(c.g)}</ul></div><div><h3>${c.f==='Course'||c.f==='Holiday camp'?'Lesson by lesson':'What happens'}</h3><ol>${li(c.o)}</ol></div><div><h3>What you need</h3><p>${esc(c.k)}</p>${c.w?`<p><b>Please note:</b> ${esc(c.w)}</p>`:''}</div><div><h3>How progress is checked</h3><p>${esc(c.c)}</p></div><div><h3>Teacher</h3><p><b>${esc(teacher(c).name)}.</b> ${esc(teacher(c).bio)}</p></div></div><div class="df">${buy(c)}<button type="button" data-x>Close</button></div>`;
+ $('dlg').innerHTML=`<div class="dh"><p>${esc(c.s)}, ${esc(c.f.toLowerCase())}, Grades 4 and 5</p><h2 id="dt">${esc(c.t)}</h2><p>${esc(when(c))} ${zone()}. ${c.len} minutes. AED ${c.pr} ${c.per}.</p></div><div class="db"><p>${esc(c.d)}</p><div><h3>What your child will learn</h3><ul>${li(c.g)}</ul></div><div><h3>${c.f==='Course'||c.f==='Holiday camp'?'Lesson by lesson':'What happens'}</h3><ol>${li(c.o)}</ol></div><div><h3>What you need</h3><p>${esc(c.k)}</p>${c.w?`<p><b>Please note:</b> ${esc(c.w)}</p>`:''}</div><div><h3>How progress is checked</h3><p>${esc(c.c)}</p></div><div><h3>Teacher</h3><p><b>${esc(teacher(c).name)}.</b> ${esc(teacher(c).bio)}</p></div></div><div class="df">${ask(c)}<button type="button" data-x>Close</button></div>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b){if(e.target===$('dlg'))$('dlg').close();return}const d=b.dataset;
  if(d.go){prog=d.go;draw()}else if(d.p){prog=d.p;draw()}else if(d.o)show(d.o);
+ else if(d.r){$('k-'+d.r).checked=true;stale();$('dlg').close();$('form').scrollIntoView();$('pname').focus({preventScroll:true})}
  else if('x' in d)$('dlg').close();
- else if(b.id==='reset'){$('q').value=$('sub').value=$('fmt').value='';draw()}});
+ else if(b.id==='reset'){$('q').value=$('sub').value=$('fmt').value='';draw()}
+ else if(b.id==='copy')(navigator.clipboard?.writeText($('out').textContent)||Promise.reject()).then(()=>$('note').textContent='Copied. Paste it into a message to Robert.',()=>{getSelection().selectAllChildren($('out'));$('note').textContent='Copying was blocked. The text is selected, so copy it by hand.'})});
 ['q','sub','fmt','tz'].forEach(i=>$(i).addEventListener('input',draw));
+const cost=c=>`AED ${c.pr} ${c.per==='per lesson'?'per lesson':'for '+c.per}`;
+$('pick').innerHTML=C.map(c=>`<label class="tick" for="k-${c.id}"><input type="checkbox" id="k-${c.id}"><span>${esc(c.t)}<small>${esc(c.s)}, ${c.p==='home'?'home-schooling':'after school'}, ${cost(c)}</small></span></label>`).join('');
+const F=['pname','pcontact','cname','grade','situation','days','goal'],stale=()=>{$('ready').hidden=true;$('err').textContent=''};
+$('form').addEventListener('input',stale);
+$('form').addEventListener('submit',e=>{e.preventDefault();stale();const v=Object.fromEntries(F.map(i=>[i,$(i).value.trim()])),L=C.filter(c=>$('k-'+c.id).checked);
+ const bad=(m,i)=>{$('err').textContent=m;$(i).focus()};
+ if(!v.pname)return bad('Enter your name.','pname');
+ if(!/^\S+@\S+\.\S+$/.test(v.pcontact)&&v.pcontact.replace(/\D/g,'').length<8)return bad('Enter a full WhatsApp number or email so Robert can reply.','pcontact');
+ if(!v.cname)return bad("Enter your child's first name.",'cname');
+ if(!v.grade)return bad("Choose your child's grade.",'grade');
+ if(!v.situation)return bad('Choose a learning situation.','situation');
+ if(!L.length)return bad('Choose at least one class.','k-'+C[0].id);
+ if(!v.days)return bad('Tell Robert which days and times suit you.','days');
+ if(!$('adult').checked)return bad('A parent or legal guardian must send this request.','adult');
+ if(!$('own').checked)return bad('Robert cannot tutor pupils from his own school.','own');
+ const t=`Hello Robert, I would like to request a place with Sanaa.\n\nParent or guardian: ${v.pname}\nContact: ${v.pcontact}\nChild: ${v.cname}, ${v.grade}, ${v.situation.toLowerCase()}\n\nClasses:\n${L.map(c=>`- ${c.t} (${cost(c)})`).join('\n')}\n\nDays and times that suit us: ${v.days}${v.goal?`\nHelp needed: ${v.goal}`:''}\n\nI am the child's parent or legal guardian, and my child does not attend the school where you teach. Please send me the payment details.`;
+ $('out').textContent=t;$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;$('em').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Sanaa class request')}&body=${encodeURIComponent(t)}`;
+ $('note').textContent=`Your request is not sent until you press send in WhatsApp or your email app. If a button does not open, copy the text and send it to +${WHATSAPP} or ${EMAIL}.`;
+ $('ready').hidden=false;$('rt').focus()});
 draw();
-const st=()=>({prog,v:['q','sub','fmt','tz'].map(i=>[i,$(i).value])});
-window.claude?.hot?.snapshot?.(st);
-window.claude?.hot?.ready?.(d=>{if(!d?.v)return;prog=d.prog;d.v.forEach(([i,v])=>$(i)&&($(i).value=v));draw()});
+const ids=()=>['q','sub','fmt','tz',...F],box=()=>['adult','own',...C.map(c=>'k-'+c.id)];
+window.claude?.hot?.snapshot?.(()=>({prog,v:ids().map(i=>[i,$(i).value]),b:box().filter(i=>$(i).checked)}));
+window.claude?.hot?.ready?.(d=>{if(!d?.v)return;prog=d.prog;d.v.forEach(([i,v])=>$(i)&&($(i).value=v));(d.b||[]).forEach(i=>$(i)&&($(i).checked=true));draw()});
 }
 </script>
 </body></html>
