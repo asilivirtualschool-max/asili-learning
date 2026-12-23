@@ -43,7 +43,7 @@ button,.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid
 </style>
 <div class="note"><div class="w">Preview. Enrolment is not open yet, and the class times and prices shown are proposals.</div></div>
 <header class="top">
-<div class="w"><nav aria-label="Main"><b>Sanaa</b><a href="#classes">Classes</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#enquire">Enquire</a></nav></div>
+<div class="w"><nav aria-label="Main"><b>Sanaa</b><a href="#classes">Classes</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#enquire">Enquire</a><a href="teach.html">Teach</a></nav></div>
 <div class="w hero">
 <div><h1>Small live classes for curious 9 to 11s</h1>
 <p>Maths, English and science, taught live online in groups of six or fewer. Choose weekend classes that anchor a home-schooling week, or after-school classes that fit around the school day.</p>
@@ -180,6 +180,7 @@ footer{padding:26px 0;color:var(--mut);font-size:14px}
 <footer><div class="w">Sanaa. Your imagination your genius.</div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
+<script src="firebase-config.js"></script>
 <script>
 {
 // Payment links: paste a class's Gumroad product link between its quotes to switch on its Pay button.
@@ -191,6 +192,7 @@ const PAY={
  'after-one-to-one':'',
  'reading-theme':'','moving-machines':'','silk-road-club':'','food-lab-camp':''
 };
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const payUrl=id=>/^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[\w-]+$/i.test(PAY[id]||'')?PAY[id]:'';
 const C=[
 {id:'maths-problem-solvers',p:'home',s:'Maths',f:'Course',st:1,t:'Problem Solvers: Think Before You Calculate',d:'Bar models, patterns and logic for multi-step word problems.',day:'Saturdays',h:10,m:0,len:50,n:6,pr:330,per:'6 lessons',
@@ -219,17 +221,17 @@ try{saved=JSON.parse(localStorage.getItem('sanaa-saved')||'[]').filter(i=>C.some
 const pad=n=>String(n).padStart(2,'0');
 const when=c=>`${c.day}, ${pad(c.h+ +$('tz').value)}:${pad(c.m)}`;
 const zone=()=>+$('tz').value?'Kenya time':'Gulf time';
-const btn=c=>`<button type="button" data-s="${c.id}" aria-pressed="${saved.includes(c.id)}" aria-label="${saved.includes(c.id)?'Remove':'Save'} ${c.t}">${saved.includes(c.id)?'Saved':'Save'}</button>`;
+const btn=c=>`<button type="button" data-s="${esc(c.id)}" aria-pressed="${saved.includes(c.id)}" aria-label="${saved.includes(c.id)?'Remove':'Save'} ${esc(c.t)}">${saved.includes(c.id)?'Saved':'Save'}</button>`;
 function draw(){
  const q=$('q').value.trim().toLowerCase(),s=$('sub').value,f=$('fmt').value;
  const L=C.filter(c=>c.p===prog&&(!s||c.s===s)&&(!f||c.f===f)&&(!q||[c.t,c.d,c.s,c.f,...c.g,...c.o].join(' ').toLowerCase().includes(q)));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===prog));
- $('count').textContent=`${L.length} ${L.length===1?'class':'classes'}, ages 9 to 11, times in ${zone()}`;
- $('list').innerHTML=L.map(c=>`<article class="row"><div class="main"><span class="tag ${c.st?'on':''}">${c.st?'In the pilot':'Planned next'}</span><span class="tag">${c.s}</span><span class="tag">${c.f}</span><h3>${c.t}</h3><p>${c.d}</p></div><div>${when(c)}<br><small>${c.len} minutes, ${c.n>1?'3 to 6 learners':'1 learner'}</small></div><div><strong>AED ${c.pr}</strong><small>${c.per}</small></div><div class="act"><button type="button" class="pri" data-o="${c.id}" aria-label="View ${c.t}">View class</button>${btn(c)}</div></article>`).join('')||'<p style="padding:28px 0">No classes match. <button type="button" id="reset">Clear filters</button></p>';
+ $('count').textContent=`${L.length} ${L.length===1?'class':'classes'}, times in ${zone()}`;
+ $('list').innerHTML=L.map(c=>`<article class="row"><div class="main"><span class="tag ${c.st?'on':''}">${c.live?'Open listing':c.st?'In the pilot':'Planned next'}</span><span class="tag">${esc(c.s)}</span><span class="tag">${esc(c.f)}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div><div>${esc(when(c))}<br><small>${c.len} minutes, ages ${c.a||'9 to 11'}, ${c.n>3?`3 to ${c.n} learners`:c.n===3?'3 learners':'1 learner'}</small></div><div><strong>AED ${c.pr}</strong><small>${c.per}</small></div><div class="act"><button type="button" class="pri" data-o="${esc(c.id)}" aria-label="View ${esc(c.t)}">View class</button>${btn(c)}</div></article>`).join('')||'<p style="padding:28px 0">No classes match. <button type="button" id="reset">Clear filters</button></p>';
  enquiry();
 }
-function show(id){const c=C.find(x=>x.id===id);if(!c)return;const li=a=>a.map(x=>`<li>${x}</li>`).join('');
- $('dlg').innerHTML=`<div class="dh"><p>${c.s}, ${c.f.toLowerCase()}, ages 9 to 11</p><h2 id="dt">${c.t}</h2><p>${when(c)} ${zone()}. ${c.len} minutes. AED ${c.pr} ${c.per}.</p></div><div class="db"><p>${c.d}</p><div><h3>What your child will learn</h3><ul>${li(c.g)}</ul></div><div><h3>${c.f==='Course'||c.f==='Holiday camp'?'Lesson by lesson':'What happens'}</h3><ol>${li(c.o)}</ol></div><div><h3>What you need</h3><p>${c.k}</p></div><div><h3>How progress is checked</h3><p>${c.c}</p></div><div><h3>Teacher</h3><p>Robert Wanyoike teaches Grade 5 maths, English and science in Dubai and trains teachers across the UAE.</p></div></div><div class="df">${payUrl(c.id)?`<a class="btn" style="background:var(--acc);border-color:var(--acc);color:#10201f" href="${payUrl(c.id)}" target="_blank" rel="noopener">Pay on Gumroad</a>`:`<p style="flex:1 0 100%;font-size:14px;color:var(--mut)">Payment is not open for this class yet.</p>`}${btn(c)}<button type="button" class="pri" data-e="${c.id}">Add to enquiry</button><button type="button" data-x>Close</button></div>`;
+function show(id){const c=C.find(x=>x.id===id);if(!c)return;const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('dlg').innerHTML=`<div class="dh"><p>${esc(c.s)}, ${esc(c.f.toLowerCase())}, ages ${c.a||'9 to 11'}</p><h2 id="dt">${esc(c.t)}</h2><p>${esc(when(c))} ${zone()}. ${c.len} minutes. AED ${c.pr} ${c.per}.</p></div><div class="db"><p>${esc(c.d)}</p><div><h3>What your child will learn</h3><ul>${li(c.g)}</ul></div><div><h3>${c.f==='Course'||c.f==='Holiday camp'?'Lesson by lesson':'What happens'}</h3><ol>${li(c.o)}</ol></div><div><h3>What you need</h3><p>${esc(c.k)}</p>${c.w?`<p><b>Please note:</b> ${esc(c.w)}</p>`:''}</div><div><h3>How progress is checked</h3><p>${esc(c.c)}</p></div><div><h3>Teacher</h3><p>${c.tn?`${esc(c.tn)}. ${esc(c.tb)}`:'Robert Wanyoike teaches Grade 5 maths, English and science in Dubai and trains teachers across the UAE.'}</p></div></div><div class="df">${payUrl(c.id)?`<a class="btn" style="background:var(--acc);border-color:var(--acc);color:#10201f" href="${payUrl(c.id)}" target="_blank" rel="noopener">Pay on Gumroad</a>`:`<p style="flex:1 0 100%;font-size:14px;color:var(--mut)">Payment is not open for this class yet.</p>`}${btn(c)}<button type="button" class="pri" data-e="${esc(c.id)}">Add to enquiry</button><button type="button" data-x>Close</button></div>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function toggle(id,on){const h=saved.includes(id);if(on&&h)return;saved=h?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem('sanaa-saved',JSON.stringify(saved))}catch{}draw()}
 function enquiry(){const L=C.filter(c=>saved.includes(c.id));
@@ -246,6 +248,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
 $('f').addEventListener('submit',e=>e.preventDefault());
 draw();
 const st=()=>({prog,saved,v:['q','sub','fmt','tz','age','situation','goal'].map(i=>[i,$(i).value])});
+// Add classes that teachers created and Sanaa published.
+import('./teacher-api.js').then(m=>m.connect()).then(a=>a.published()).then(L=>{for(const x of L){const[h,m]=String(x.time).split(':').map(Number),n=k=>Math.trunc(Number(x[k]))||0,id='t-'+x.id,ln=v=>String(v).split('\n').map(s=>s.trim()).filter(Boolean);
+ if(C.some(c=>c.id===id)||!Number.isInteger(h)||!Number.isInteger(m))continue;PAY[id]=String(x.payUrl||'');
+ C.push({id,live:1,st:1,p:x.programme==='home'?'home':'after',s:String(x.subject),f:String(x.format),t:String(x.title),d:String(x.summary),day:String(x.day),h,m,len:n('minutes'),n:n('size'),pr:n('price'),per:['One-to-one','Weekly club'].includes(x.format)?'per lesson':n('lessons')===1?'1 lesson':n('lessons')+' lessons',a:`${n('ageMin')} to ${n('ageMax')}`,g:ln(x.goals),o:ln(x.outline),k:String(x.materials),c:String(x.check),w:String(x.guidance||''),tn:String(x.teacherName),tb:String(x.teacherBio)})}
+ try{saved=[...new Set([...saved,...JSON.parse(localStorage.getItem('sanaa-saved')||'[]').filter(i=>C.some(c=>c.id===i))])]}catch{}draw()}).catch(e=>console.error('Teacher classes could not load',e));
 window.claude?.hot?.snapshot?.(st);
 window.claude?.hot?.ready?.(d=>{if(!d?.v)return;prog=d.prog;saved=d.saved;d.v.forEach(([i,v])=>$(i).value=v);draw()});
 }

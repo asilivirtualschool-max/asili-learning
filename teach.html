@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanaa teacher area</title>
+<meta name="claude:search" content="A teacher area for Sanaa live classes. Teachers sign in, complete a profile, create class listings with a live parent preview and submit them for review. A reviewer approves teachers, requests changes and publishes classes. Teal and amber, similar to a course marketplace instructor dashboard.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1716);--ink:light-dark(#10201f,#e6f0ee);--mut:light-dark(#4d615f,#a5b8b5);--main:light-dark(#0b5d5b,#5cc4bd);--deep:#0b5d5b;--acc:#f2a900;--card:light-dark(#eef6f4,#13221f);--line:light-dark(#c6d9d5,#2a3d3a);--bad:light-dark(#a3271d,#ff9c90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:28px}h3{font-size:19px}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid var(--main);background:transparent;color:var(--main);font-weight:500;cursor:pointer}
+button.pri{background:var(--main);color:var(--bg)}button:disabled{opacity:.5;cursor:default}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}label small,.mut{color:var(--mut);font-weight:400;font-size:14px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg)}
+[aria-invalid=true]{border-color:var(--bad)!important}
+.tick{display:flex;gap:10px;align-items:start;font-weight:400}.tick input{width:20px;height:20px;flex:none;accent-color:var(--main)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.box{background:var(--card);border-radius:14px;padding:20px}
+.tag{display:inline-block;white-space:nowrap;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--card)}.tag.on{background:var(--acc);color:#10201f}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:var(--acc);color:#10201f;font-size:14px}.demo .w{padding-block:6px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.demo button{border-color:#10201f;color:#10201f;padding:4px 12px}
+header{background:var(--deep);color:#fff}header .w{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:12px}
+header b{font-size:24px}header a{color:#fff;padding:10px 0}header .btns{margin-left:auto}
+header button{border-color:transparent;color:#fff}header button[aria-current=page]{border-color:var(--acc)}
+#msg:not(:empty){padding:12px 16px;border-radius:10px;background:var(--card);margin-top:18px;border:1.5px solid var(--main)}#msg.bad{border-color:var(--bad);color:var(--bad)}
+main{padding-block:28px 64px;min-height:60vh}
+</style>
+<div class="demo" id="demo" hidden><div class="w"><span>Demo. These are not real accounts, and everything you enter stays in this browser.</span><button type="button" data-a="clear">Clear demo</button></div></div>
+<header><div class="w"><b>Sanaa</b><a href="index.html">See the class catalogue</a><nav class="btns" id="nav" aria-label="Teacher area"></nav></div></header>
+<main class="w"><div id="msg" role="status"></div><div id="view"><p>Loading the teacher area.</p></div></main>
+<style>
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 64px;align-items:start;padding-top:22px}
+.sign ol{padding-left:22px;margin:18px 0 0}.sign li{margin-bottom:10px}
+form{display:grid;gap:16px}
+.head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin:20px 0}
+.item{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}
+.item h3{margin:6px 0 4px}@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}}
+.make{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:start}
+@media(max-width:860px){.make{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:3px solid var(--acc);padding:16px 0 10px;margin:0;display:grid;gap:14px}legend{font-weight:700;font-size:20px;padding:0 12px 0 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;align-items:end}
+.prev{position:sticky;top:16px;display:grid;gap:12px}@media(max-width:860px){.prev{position:static}}
+.prev .top{background:var(--deep);color:#fff;border-radius:14px 14px 0 0;margin:-20px -20px 0;padding:18px 20px}.prev .top h3{font-size:22px;margin:4px 0;overflow-wrap:anywhere}
+.need{margin:0;padding:0;list-style:none;font-size:15px}.need li::before{content:"To do: ";color:var(--bad);font-weight:500}.need .ok::before{content:"Done: ";color:var(--main)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}dl{margin:10px 0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 14px}dt{color:var(--mut)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:500}details>div{padding-bottom:22px;display:grid;gap:12px}
+</style>
+<script src="firebase-config.js"></script>
+<script type="module">
+import {connect} from './teacher-api.js';
+import {ERR} from './auth-messages.js';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL={draft:'Draft',submitted:'In review',changes:'Changes requested',published:'Published',closed:'Closed',pending:'Waiting for approval',approved:'Approved',suspended:'Suspended'};
+const tag=s=>`<span class="tag ${/published|approved/.test(s)?'on':''}">${LABEL[s]||'Unknown'}</span>`;
+const blank={title:'',summary:'',programme:'after',subject:'Maths',format:'Course',ageMin:9,ageMax:11,day:'',time:'17:00',minutes:50,lessons:6,size:6,price:0,goals:'',outline:'',materials:'',check:'',guidance:''};
+const NUM=['ageMin','ageMax','minutes','lessons','size','price'];
+let api,user,me,admin=false,mine=[],view='classes',editing=null,signMode='in',all={t:[],c:[]};
+const say=(t='',bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':'';if(t)$('msg').scrollIntoView({block:'nearest'})};
+const fail=e=>{console.error(e);say(ERR[e.code]||'Something went wrong and the change may not have been saved. Try again.',true)};
+const money=c=>`AED ${c.price}, ${['One-to-one','Weekly club'].includes(c.format)?'per lesson':c.lessons===1?'1 lesson':c.lessons+' lessons'}`;
+const checks=c=>[['Title of 5 characters or more',c.title.trim().length>=5],['Summary of 20 characters or more',c.summary.trim().length>=20],['Day and time',c.day.trim().length>=3&&/^(0[7-9]|1\d|20):[0-5]\d$/.test(c.time)],['Age range of five year groups or fewer',c.ageMax>=c.ageMin&&c.ageMax-c.ageMin<=4&&c.ageMin>=5&&c.ageMax<=18],[c.format==='One-to-one'?'Group size of 1':'Group size of 3 to 6',c.format==='One-to-one'?c.size===1:c.size>=3&&c.size<=6],['Price, length and number of lessons',c.price>=1&&c.price<=5000&&c.minutes>=20&&c.minutes<=120&&c.lessons>=1&&c.lessons<=30],['Learning goals',c.goals.trim().length>=10],['Lesson outline',c.outline.trim().length>=10],['Materials',c.materials.trim().length>=2],['How progress is checked',c.check.trim().length>=5]];
+const KEY=()=>`sanaa-form-${user.uid}-${editing?.id||'new'}`;
+const stash=(v)=>{try{v?sessionStorage.setItem(KEY(),JSON.stringify(v)):sessionStorage.removeItem(KEY())}catch{}};
+
+function nav(){const N=user?[['classes','My classes'],['profile','My profile'],...(admin?[['review','Review']]:[])]:[];
+ $('nav').innerHTML=N.map(([k,l])=>`<button type="button" data-v="${k}" ${view===k?'aria-current="page"':''}>${l}</button>`).join('')+(user?'<button type="button" data-a="out">Sign out</button>':'')}
+function signView(){
+ const how='<div><h1>Teach a live class with Sanaa</h1><ol><li>Create an account and complete your teacher profile.</li><li>Draft a class while Sanaa reviews your profile.</li><li>Submit the class. Sanaa checks it, then publishes it or asks for changes.</li></ol><p class="mut" style="margin-top:14px">Applying does not guarantee approval. Sanaa completes identity and good-conduct checks separately, so please do not enter ID numbers here.</p></div>';
+ if(api.demo)return `<div class="sign">${how}<div class="box" style="display:grid;gap:14px"><h2>Try the demo</h2><p>Enter as a teacher and create a class. Then sign out and enter as the reviewer to approve it.</p><div class="btns"><button class="pri" type="button" data-a="enter" data-role="teacher">Enter as a teacher</button><button type="button" data-a="enter" data-role="reviewer">Enter as the reviewer</button></div><p class="mut">Email and Google sign-in appear here once real accounts are switched on.</p></div></div>`;
+ const up=signMode==='up';
+ return `<div class="sign">${how}<div class="box"><form id="sign"><h2>${up?'Create a teacher account':'Teacher sign-in'}</h2><label for="email">Email<input id="email" type="email" autocomplete="email" required></label><label for="password">Password<input id="password" type="password" autocomplete="${up?'new':'current'}-password" ${up?'minlength="10"':''} required>${up?'<small>Use at least 10 characters.</small>':''}</label><div class="btns"><button class="pri">${up?'Create account':'Sign in'}</button><button type="button" data-a="google">Continue with Google</button></div><div class="btns"><button type="button" data-a="mode">${up?'I already have an account':'Create an account'}</button>${up?'':'<button type="button" data-a="reset">Reset password</button>'}</div></form></div></div>`}
+function profileView(){const t=me||{};
+ return `<div class="head"><h1>${me?'My profile':'Complete your teacher profile'}</h1>${me?tag(me.status):''}</div>${me?.note?`<p class="box pre">Note from Sanaa: ${esc(me.note)}</p><br>`:''}<form id="prof" style="max-width:720px"><label for="p-name">Name parents will see<input id="p-name" maxlength="80" minlength="2" required value="${esc(t.name)}"></label><label for="p-bio">Short bio for parents<textarea id="p-bio" rows="4" minlength="20" maxlength="500" required>${esc(t.bio)}</textarea><small>20 to 500 characters.</small></label><label for="p-subjects">Subjects and ages you teach<input id="p-subjects" maxlength="120" minlength="2" required value="${esc(t.subjects)}"></label><label for="p-experience">Qualifications and experience<textarea id="p-experience" rows="4" minlength="10" maxlength="1000" required>${esc(t.experience)}</textarea><small>Seen only by you and Sanaa. Leave out ID, passport and licence numbers.</small></label>${me?'':'<label class="tick" for="p-adult"><input type="checkbox" id="p-adult" required><span>I am 18 or older, and I am allowed to teach these classes where I live.</span></label>'}<div><button class="pri">${me?'Save profile':'Send profile for approval'}</button></div></form>`}
+function classesView(){
+ const wait=me.status!=='approved';
+ return `<div class="head"><h1>My classes</h1><button class="pri" type="button" data-a="new">Create a class</button></div>${wait?`<p class="box">${me.status==='suspended'?'Your teacher account is suspended. You can still see your drafts.':'Your profile is waiting for approval. You can draft classes now and submit them once you are approved.'}</p><br>`:''}${mine.length?mine.map(c=>`<article class="item"><div>${tag(c.status)}<h3>${esc(c.title||'Untitled class')}</h3><p class="mut">${esc(c.subject)}, ${esc(c.format)}, ${esc(c.day||'no day set')} ${esc(c.time)}, ${esc(money(c))}</p>${c.note&&c.status==='changes'?`<p class="pre">Sanaa asked: ${esc(c.note)}</p>`:''}</div><div class="btns">${c.status==='submitted'?`<button type="button" data-a="pull" data-id="${esc(c.id)}">Withdraw</button>`:`<button type="button" data-a="edit" data-id="${esc(c.id)}">Edit</button>`}<button type="button" data-a="copy" data-id="${esc(c.id)}">Duplicate</button>${['draft','changes','closed'].includes(c.status)?`<button type="button" data-a="del" data-id="${esc(c.id)}">Delete</button>`:''}</div></article>`).join(''):'<p class="box">You have no classes yet. Start with a single trial class so families can meet you before they commit.</p>'}`}
+const opt=(L,v)=>L.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return `<option value="${a}" ${a===v?'selected':''}>${b}</option>`}).join('');
+function makeView(){const c=editing.v,n=(k,l,a,b)=>`<label for="c-${k}">${l}<input id="c-${k}" type="number" inputmode="numeric" step="1" min="${a}" max="${b}" value="${esc(c[k])}"></label>`,ta=(k,l,h,m,r=3)=>`<label for="c-${k}">${l}<textarea id="c-${k}" rows="${r}" maxlength="${m}">${esc(c[k])}</textarea><small>${h}</small></label>`;
+ return `<div class="head"><h1>${editing.id?'Edit class':'Create a class'}</h1><button type="button" data-v="classes">Back to my classes</button></div>${editing.was==='published'?'<p class="box">This class is live. Saving a change takes it off the catalogue until Sanaa reviews it again.</p><br>':''}<div class="make"><form id="make"><fieldset><legend>The class</legend><label for="c-title">Title<input id="c-title" maxlength="75" value="${esc(c.title)}"><small>Up to 75 characters. Leave out age, price and length.</small></label>${ta('summary','Summary for parents','One or two sentences, 20 to 240 characters.',240,2)}<div class="g"><label for="c-programme">Programme<select id="c-programme">${opt([['home','Home-schooling'],['after','After school']],c.programme)}</select></label><label for="c-subject">Subject<select id="c-subject">${opt(['Maths','English','Science'],c.subject)}</select></label><label for="c-format">Format<select id="c-format">${opt(['Trial class','Course','Weekly club','Holiday camp','One-to-one'],c.format)}</select></label></div></fieldset><fieldset><legend>Who and when</legend><div class="g">${n('ageMin','Youngest age',5,18)}${n('ageMax','Oldest age',5,18)}${n('size','Most learners',1,6)}</div><div class="g"><label for="c-day">Day<input id="c-day" maxlength="60" placeholder="Saturdays" value="${esc(c.day)}"></label><label for="c-time">Start, Gulf time<input id="c-time" type="time" min="07:00" max="20:59" value="${esc(c.time)}"></label></div><div class="g">${n('minutes','Minutes',20,120)}${n('lessons','Lessons',1,30)}${n('price','Price in AED',1,5000)}</div><p class="mut" id="ptxt"></p></fieldset><fieldset><legend>What happens</legend>${ta('goals','What learners will be able to do','One goal on each line.',800,4)}${ta('outline','Lesson outline','One lesson or activity on each line.',2000,6)}${ta('materials','What learners need','Say so if nothing is needed.',500,2)}${ta('check','How progress is checked','For example, a short task in the first and last lessons.',500,2)}${ta('guidance','Safety or content notes for parents','Optional. Include tools, food, allergens or sensitive topics.',500,2)}</fieldset><div class="btns"><button class="pri" type="submit" id="submit">Submit for review</button><button type="button" data-a="draft">Save draft</button></div></form><aside class="box prev" aria-label="Parent preview"><div class="top" id="ptop"></div><div id="pbody"></div><h3>Before you submit</h3><ul class="need" id="need"></ul></aside></div>`}
+function read(){const v={};for(const k in blank){const e=$('c-'+k);v[k]=NUM.includes(k)?Math.trunc(+e.value)||0:e.value}return v}
+function preview(){const c=read(),L=checks(c);if(c.format==='One-to-one'&&c.size!==1){$('c-size').value=c.size=1;return preview()}
+ editing.v=c;$('ptop').innerHTML=`<p>${esc(c.subject)}, ${esc(c.format.toLowerCase())}, ages ${c.ageMin} to ${c.ageMax}</p><h3>${esc(c.title||'Your class title')}</h3><p>${esc(c.day||'Day')}, ${esc(c.time)} Gulf time. ${c.minutes} minutes. ${esc(money(c))}.</p>`;
+ $('pbody').innerHTML=`<p>${esc(c.summary||'Your summary appears here.')}</p>`;
+ $('ptxt').textContent=`Families will see: ${money(c)}.`;
+ const block=me.status!=='approved'?['Your profile must be approved']:!user.verified?['Your email must be verified']:[];
+ $('need').innerHTML=[...block.map(b=>[b,false]),...L].map(([t,o])=>`<li class="${o?'ok':''}">${t}</li>`).join('');
+ $('submit').disabled=block.length>0||L.some(x=>!x[1])}
+function reviewView(){const P=all.t.filter(t=>t.status==='pending'),S=all.c.filter(c=>c.status==='submitted'),row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+ const T=t=>`<details ${t.status==='pending'?'open':''}><summary>${esc(t.name)} ${tag(t.status)}</summary><div><dl>${row('Email',t.email)}${row('Subjects',t.subjects)}${row('Bio',t.bio)}${row('Experience',t.experience)}</dl><label for="n-${esc(t.id)}">Note to the teacher<textarea id="n-${esc(t.id)}" rows="2" maxlength="600">${esc(t.note)}</textarea></label>${t.status==='approved'?'':`<label class="tick" for="k-${esc(t.id)}"><input type="checkbox" id="k-${esc(t.id)}"><span>I have checked identity, qualifications, good conduct and permission to teach.</span></label>`}<div class="btns">${t.status==='approved'?`<button type="button" data-a="t-suspend" data-id="${esc(t.id)}">Suspend and close classes</button>`:`<button class="pri" type="button" data-a="t-approve" data-id="${esc(t.id)}">Approve teacher</button>`}<button type="button" data-a="t-note" data-id="${esc(t.id)}">Save note</button></div></div></details>`;
+ const C=c=>`<details ${c.status==='submitted'?'open':''}><summary>${esc(c.title||'Untitled class')} ${tag(c.status)}</summary><div><dl>${row('Teacher',c.teacherName)}${row('Summary',c.summary)}${row('Programme',c.programme==='home'?'Home-schooling':'After school')}${row('Class',`${c.subject}, ${c.format}, ages ${c.ageMin} to ${c.ageMax}, up to ${c.size}`)}${row('When',`${c.day}, ${c.time} Gulf time, ${c.minutes} minutes`)}${row('Price',money(c))}${row('Goals',c.goals)}${row('Outline',c.outline)}${row('Materials',c.materials)}${row('Progress',c.check)}${row('Safety notes',c.guidance)}</dl><label for="u-${esc(c.id)}">Gumroad product link<input id="u-${esc(c.id)}" type="url" placeholder="https://asilivirtual.gumroad.com/l/product" value="${esc(c.payUrl)}"><small>Optional. Without it, the class shows that payment is not open. Only reviewers can change this.</small></label><label for="n-${esc(c.id)}">Note to the teacher<textarea id="n-${esc(c.id)}" rows="2" maxlength="600">${esc(c.note)}</textarea></label><div class="btns"><button class="pri" type="button" data-a="c-publish" data-id="${esc(c.id)}">${c.status==='published'?'Save and keep published':'Publish class'}</button><button type="button" data-a="c-changes" data-id="${esc(c.id)}">Request changes</button>${c.status==='published'?`<button type="button" data-a="c-close" data-id="${esc(c.id)}">Close class</button>`:''}</div></div></details>`;
+ return `<div class="head"><h1>Review</h1><p>${P.length} ${P.length===1?'teacher':'teachers'} and ${S.length} ${S.length===1?'class':'classes'} waiting</p></div><h2>Teachers</h2><br>${all.t.sort((a,b)=>(b.status==='pending')-(a.status==='pending')).map(T).join('')||'<p>No teachers have applied yet.</p>'}<br><h2>Classes</h2><br>${all.c.filter(c=>c.status!=='draft').sort((a,b)=>(b.status==='submitted')-(a.status==='submitted')).map(C).join('')||'<p>No classes have been submitted yet.</p>'}`}
+function draw(){nav();
+ let h='';
+ if(!user)h=signView();
+ else{ if(!user.verified)h='<div class="box"><p>Check your inbox and open the link to verify your email. You can draft classes meanwhile.</p><div class="btns" style="margin-top:12px"><button type="button" data-a="verified">I have verified it</button><button type="button" data-a="resend">Send the email again</button></div></div>';
+  h+=view==='review'&&admin?reviewView():!me||view==='profile'?profileView():view==='make'?makeView():classesView()}
+ $('view').innerHTML=h;if(user&&me&&view==='make')preview()}
+async function load(){if(!user)return;[me,mine]=await Promise.all([api.teacher(user.uid),api.myClasses(user.uid)]);if(view==='review'&&admin)[all.t,all.c]=await Promise.all([api.teachers(),api.classes()])}
+async function show(v){view=v;await load();draw();scrollTo(0,0)}
+function open(id,v,was){editing={id,v:{...blank,...v},was};try{const s=JSON.parse(sessionStorage.getItem(KEY()));if(s)editing.v={...editing.v,...s}}catch{}view='make';draw();scrollTo(0,0)}
+const pick=c=>Object.fromEntries(Object.keys(blank).map(k=>[k,c[k]]));
+async function store(status){const v=read();for(const k in v)if(typeof v[k]==='string')v[k]=v[k].trim();
+ if(!/^(0[7-9]|1\d|20):[0-5]\d$/.test(v.time))return say('Choose a start time between 07:00 and 20:59.',true);
+ if([['ageMin',5,18],['ageMax',5,18],['minutes',20,120],['lessons',1,30],['size',1,6],['price',0,5000]].some(([k,a,b])=>v[k]<a||v[k]>b))return say('One of the numbers is outside its allowed range. Check ages, group size, minutes, lessons and price.',true);
+ if(status==='submitted'&&(me.status!=='approved'||!user.verified||checks(v).some(x=>!x[1])))return say('Finish the items still to do before you submit.',true);
+ const d={...v,ownerUid:user.uid,teacherName:me.name,teacherBio:me.bio,status};if(!editing.id)Object.assign(d,{note:'',payUrl:''});
+ await api.saveClass(editing.id,d);stash();await show('classes');say(status==='draft'?'Draft saved.':'Class submitted. Sanaa will review it before families can see it.')}
+const val=(p,i)=>$(p+i).value.trim();
+const acts={
+ enter:b=>{view=b.dataset.role==='reviewer'?'review':'classes';api.enter(b.dataset.role)},clear:()=>{view='classes';api.clear();say('Demo cleared.')},
+ out:async()=>{await api.signOut();view='classes'},mode:()=>{signMode=signMode==='in'?'up':'in';draw()},google:()=>api.google(),
+ reset:async()=>{const e=$('email');if(!e.reportValidity())return;await api.reset(e.value);say('If that email has an account, a reset link is on its way.')},
+ resend:async()=>{await api.resend();say('Verification email sent.')},
+ verified:async()=>{user=await api.refresh();if(user.verified)admin=await api.isAdmin(user.uid);await load();draw();say(user.verified?'Email verified.':'It is not verified yet. Open the link in the email, then try again.',!user.verified)},
+ new:()=>open(null,{}),edit:b=>{const c=mine.find(x=>x.id===b.dataset.id);open(c.id,pick(c),c.status)},copy:b=>{const c=mine.find(x=>x.id===b.dataset.id);open(null,{...pick(c),title:(c.title+' copy').slice(0,75)})},
+ draft:()=>store('draft'),
+ pull:async b=>{const c=mine.find(x=>x.id===b.dataset.id);await api.saveClass(c.id,{status:'draft',teacherName:me.name,teacherBio:me.bio});await show('classes');say('Class returned to your drafts.')},
+ del:async b=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Delete for good?';return}await api.deleteClass(b.dataset.id);await show('classes');say('Class deleted.')},
+ 't-note':async b=>{const t=all.t.find(x=>x.id===b.dataset.id);await api.reviewTeacher(t.id,{status:t.status,note:val('n-',t.id)});await show('review');say('Note saved.')},
+ 't-approve':async b=>{const i=b.dataset.id;if(!$('k-'+i).checked)return say('Confirm the teacher checks before approving.',true);await api.reviewTeacher(i,{status:'approved',note:val('n-',i)});await show('review');say('Teacher approved.')},
+ 't-suspend':async b=>{const i=b.dataset.id;await api.reviewTeacher(i,{status:'suspended',note:val('n-',i)});for(const c of all.c.filter(c=>c.ownerUid===i&&['published','submitted'].includes(c.status)))await api.reviewClass(c.id,{status:'closed',note:c.note,payUrl:c.payUrl});await show('review');say('Teacher suspended and their classes closed.')},
+ 'c-publish':async b=>{const i=b.dataset.id,u=val('u-',i),c=all.c.find(x=>x.id===i),t=all.t.find(x=>x.id===c.ownerUid);if(u&&!/^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[\w-]+$/.test(u))return say('Use a Gumroad product link, such as https://asilivirtual.gumroad.com/l/product.',true);if(t?.status!=='approved')return say('Approve the teacher before publishing this class.',true);if(checks(c).some(x=>!x[1]))return say('This listing is incomplete. Request changes instead.',true);await api.reviewClass(i,{status:'published',note:val('n-',i),payUrl:u});await show('review');say('Class published. It now appears in the catalogue.')},
+ 'c-changes':async b=>{const i=b.dataset.id;if(!val('n-',i))return say('Write a note so the teacher knows what to change.',true);await api.reviewClass(i,{status:'changes',note:val('n-',i),payUrl:all.c.find(c=>c.id===i).payUrl});await show('review');say('Changes requested.')},
+ 'c-close':async b=>{const i=b.dataset.id;await api.reviewClass(i,{status:'closed',note:val('n-',i),payUrl:val('u-',i)});await show('review');say('Class closed and removed from the catalogue.')}};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.v?()=>show(b.dataset.v):acts[b.dataset.a];if(!f)return;say();b.disabled=true;try{await f(b)}catch(x){fail(x)}if(b.isConnected)b.disabled=false});
+document.addEventListener('input',e=>{if(e.target.closest('#make')){preview();stash(editing.v)}});
+document.addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button.pri');say();b.disabled=true;
+ try{if(e.target.id==='sign'){await api[signMode==='up'?'signUp':'signIn']($('email').value.trim(),$('password').value)}
+  else if(e.target.id==='prof'){const d={};for(const k of['name','bio','subjects','experience'])d[k]=$('p-'+k).value.trim();if(d.name.length<2||d.bio.length<20||d.experience.length<10||d.subjects.length<2)throw{code:'short'};const isNew=!me;await api.saveTeacher(user.uid,isNew?{...d,email:user.email,adult:true,status:'pending',note:''}:d,isNew);await show(isNew?'classes':'profile');say(isNew?'Profile sent for approval. You can start drafting a class.':'Profile saved. Classes show the new details the next time you save them.')}
+  else if(e.target.id==='make')await store('submitted')}
+ catch(x){x.code==='short'?say('Some answers are too short. Add a little more detail.',true):fail(x)}if(b.isConnected){b.disabled=false;if(e.target.id==='make')preview()}});
+try{api=await connect();$('demo').hidden=!api.demo;
+ api.onUser(async u=>{user=u;me=null;admin=false;mine=[];say();try{if(u){admin=await api.isAdmin(u.uid);await load()}}catch(x){fail(x)}draw()})}
+catch(x){console.error(x);$('view').innerHTML='<h1>The teacher area could not load</h1><p>Check your connection and reload the page.</p>'}
+</script>
+</body></html>
