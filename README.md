@@ -1,6 +1,6 @@
 # Sanaa live classes
 
-Catalogue of small online classes for ages 9 to 11. Each class has an assigned teacher. A parent or guardian buys a place on Gumroad. There are no accounts or logins.
+Catalogue of small online classes in Maths, English, Science and Social Studies for Grades 4 and 5. Robert Wanyoike teaches every class. A parent or guardian buys a place on Gumroad. There are no accounts or logins.
 
 ## Put a class on sale
 
@@ -10,8 +10,8 @@ Catalogue of small online classes for ages 9 to 11. Each class has an assigned t
 
 The **Buy a place** button then appears. Empty quotes show "Not on sale yet". Set the product's quantity limit on Gumroad to the group size, so a class cannot be oversold.
 
-## Assign a teacher
+## Add another teacher later
 
-In `index.html`, add the teacher once in `const TEACHERS={`, then put their key beside the class in `const TAUGHT_BY={`.
+In `index.html`, add the teacher once in `const TEACHERS={`, then put their key beside the class ID in `const TAUGHT_BY={}`. Any class not listed there is taught by Robert.
 
 Before sales open, update the preview banner and remove the `noindex` line near the top of `index.html`.
