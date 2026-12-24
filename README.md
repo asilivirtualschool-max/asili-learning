@@ -1,6 +1,6 @@
-# Sanaa live classes
+# Asili Virtual School
 
-Catalogue of small online classes in Maths, English, Science and Social Studies for Grades 4 and 5. Robert Wanyoike teaches every class. There are no accounts, and no payment is taken on the site.
+Supplementary live online classes in Maths, English, Science and Social Studies for Grades 4 and 5. Robert Wanyoike teaches every class. There are no accounts, and no payment is taken on the site. This is not a licensed school.
 
 ## How a booking works
 

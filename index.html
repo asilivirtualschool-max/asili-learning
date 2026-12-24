@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sanaa live classes</title>
+<title>Asili Virtual School</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="A class catalogue for Sanaa, offering small live online classes in maths, English, science and social studies for Grades 4 and 5, home-schooled or after school. Parents filter by subject and format, switch between Gulf and Kenya time, and prepare a request for a place to send by WhatsApp or email, without an account. Teal and amber, with an illustrated desk scene. Similar to an online class marketplace.">
+<meta name="claude:search" content="A class catalogue for Asili Virtual School, offering small live online classes in maths, English, science and social studies for Grades 4 and 5, home-schooled or after school. Parents filter by subject and format, switch between Gulf and Kenya time, and prepare a request for a place to send by WhatsApp or email, without an account. Teal and amber, with an illustrated desk scene. Similar to an online class marketplace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ button,.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid
 .note{background:var(--acc);color:#10201f;font-size:14px;padding:8px 0}
 .top{background:var(--deep);color:#fff}
 .top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:12px}
-.top nav b{font-size:24px;margin-right:auto}
+.top nav b{font-size:22px;line-height:1.2;margin-right:auto}
 .top nav a{color:#fff;text-decoration:none;padding:10px 0;font-size:15px}
 .top nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end;padding-top:26px}
@@ -43,7 +43,7 @@ button,.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:2px solid
 </style>
 <div class="note"><div class="w">No payment is taken on this site. Class times and prices may change until Robert confirms your place.</div></div>
 <header class="top">
-<div class="w"><nav aria-label="Main"><b>Sanaa</b><a href="#classes">Classes</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#request">Request a place</a></nav></div>
+<div class="w"><nav aria-label="Main"><b>Asili Virtual School</b><a href="#classes">Classes</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#request">Request a place</a></nav></div>
 <div class="w hero">
 <div><h1>Small live classes for Grades 4 and 5</h1>
 <p>Maths, English, science and social studies, taught live online by Robert Wanyoike in groups of six or fewer. Choose weekend classes that anchor a home-schooling week, or after-school classes that fit around the school day.</p>
@@ -131,7 +131,7 @@ dialog::backdrop{background:#06201fcc}
 <li><h3>Join</h3><p>Pick a course with a start and finish, a weekly club or one-to-one lessons. Groups run with three to six learners.</p></li>
 <li><h3>Learn</h3><p>Lessons run live, with cameras on for check-in. Learners solve, build, write and explain, then take one task away.</p></li>
 <li><h3>See progress</h3><p>Courses begin and end with a short check. You receive a note on what your child can now do and what comes next.</p></li></ol>
-<div class="week"><h3>What a home-schooling week could look like</h3><p>One live maths lesson sets up the week. Sanaa supplements your curriculum. You remain responsible for your child's registration and full programme of study.</p>
+<div class="week"><h3>What a home-schooling week could look like</h3><p>One live maths lesson sets up the week. Asili Virtual School supplements your curriculum. You remain responsible for your child's registration and full programme of study.</p>
 <div class="days"><div class="live"><b>Saturday</b>Live lesson, 50 minutes</div><div><b>Sunday</b>Rest</div><div><b>Monday</b>Practice task, 20 minutes</div><div><b>Tuesday</b>Your own plan</div><div><b>Wednesday</b>Explain-it video or page, 20 minutes</div><div><b>Thursday</b>Teacher feedback</div><div><b>Friday</b>Correct and extend, 15 minutes</div></div></div>
 </div></section>
 
@@ -153,7 +153,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:5
 <li>The teacher completes identity and good-conduct checks before teaching.</li>
 <li>A concern about a child is acted on the same day.</li></ul></div>
 <div><h3>Questions parents ask</h3>
-<details><summary>Is Sanaa a school?</summary><p>No. It offers supplementary classes. It does not issue school reports, transcripts or recognised qualifications.</p></details>
+<details><summary>Is this a licensed school?</summary><p>No. Despite its name, Asili Virtual School offers supplementary classes only. It does not enrol full-time students or issue school reports, transcripts or recognised qualifications.</p></details>
 <details><summary>What if too few children join?</summary><p>A group needs three learners. If it doesn't fill, you can move to another class or take a full refund.</p></details>
 <details><summary>What if no class time suits us?</summary><p>If you have paid and we cannot agree a time, you receive a full refund. You can also cancel for a full refund up to 24 hours before the first lesson.</p></details>
 <details><summary>Can pupils from the teacher's own school join?</summary><p>No. Pilot places are for home-schooled learners and pupils of other schools.</p></details>
@@ -202,7 +202,7 @@ footer{padding:26px 0;color:var(--mut);font-size:14px}
 <p id="note" role="status" style="font-size:14px;color:var(--mut)"></p></div>
 </form></div></section>
 </main>
-<footer><div class="w">Sanaa. Your imagination your genius.</div></footer>
+<footer><div class="w">Asili Virtual School. Supplementary live classes for Grades 4 and 5. Not a licensed school.</div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <script>
@@ -278,8 +278,8 @@ $('form').addEventListener('submit',e=>{e.preventDefault();stale();const v=Objec
  if(!v.days)return bad('Tell Robert which days and times suit you.','days');
  if(!$('adult').checked)return bad('A parent or legal guardian must send this request.','adult');
  if(!$('own').checked)return bad('Robert cannot tutor pupils from his own school.','own');
- const t=`Hello Robert, I would like to request a place with Sanaa.\n\nParent or guardian: ${v.pname}\nContact: ${v.pcontact}\nChild: ${v.cname}, ${v.grade}, ${v.situation.toLowerCase()}\n\nClasses:\n${L.map(c=>`- ${c.t} (${cost(c)})`).join('\n')}\n\nDays and times that suit us: ${v.days}${v.goal?`\nHelp needed: ${v.goal}`:''}\n\nI am the child's parent or legal guardian, and my child does not attend the school where you teach. Please send me the payment details.`;
- $('out').textContent=t;$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;$('em').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Sanaa class request')}&body=${encodeURIComponent(t)}`;
+ const t=`Hello Robert, I would like to request a place with Asili Virtual School.\n\nParent or guardian: ${v.pname}\nContact: ${v.pcontact}\nChild: ${v.cname}, ${v.grade}, ${v.situation.toLowerCase()}\n\nClasses:\n${L.map(c=>`- ${c.t} (${cost(c)})`).join('\n')}\n\nDays and times that suit us: ${v.days}${v.goal?`\nHelp needed: ${v.goal}`:''}\n\nI am the child's parent or legal guardian, and my child does not attend the school where you teach. Please send me the payment details.`;
+ $('out').textContent=t;$('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;$('em').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Asili Virtual School class request')}&body=${encodeURIComponent(t)}`;
  $('note').textContent=`Your request is not sent until you press send in WhatsApp or your email app. If a button does not open, copy the text and send it to +${WHATSAPP} or ${EMAIL}.`;
  $('ready').hidden=false;$('rt').focus()});
 draw();
