@@ -1,6 +1,6 @@
-# Asili Virtual School
+# Asili Learning
 
-Supplementary live online classes in Maths, English, Science and Social Studies for Grades 4 and 5. Robert Wanyoike teaches every class. There are no accounts, and no payment is taken on the site. This is not a licensed school.
+Supplementary live online classes in Maths, English, Science and Social Studies for Grades 4 and 5. Robert Wanyoike teaches every class. There are no accounts, and no payment is taken on the site. Asili Learning is not a school.
 
 ## How a booking works
 
